@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результаты опроса</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: black;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score-good { color: #28a745; }
+        .score-medium { color: #ffc107; }
+        .score-bad { color: #e74c3c; }
+        
+        .answer-feedback {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 10px;
+        }
+        
+        .correct {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        
+        .wrong {
+            background: #f8d7da;
+            border-left: 4px solid #e74c3c;
+            color: #721c24;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .your-answer {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+        
+        .btn:hover {
+            background: #218838;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e1e5e9;
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            .score {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="result-card">
+            <h1>🎉 Спасибо, {{ full_name }}!</h1>
+            
+            {% if is_update %}
+            <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px; margin-bottom: 20px; border-radius: 8px;">
+                <strong>🔄 Внимание!</strong> Вы уже проходили этот опрос ранее. Ваши предыдущие ответы были заменены на новые.
+            </div>
+            {% endif %}
+            
+            <div class="score {% if score_percent >= 80 %}score-good{% elif score_percent >= 50 %}score-medium{% else %}score-bad{% endif %}">
+                {{ score_correct }} / {{ total_questions }} правильных ответов
+                <br>
+                <small>{{ score_percent }}%</small>
+            </div>
+            
+            <hr>
+            
+            <h3>📋 Детальный разбор ответов</h3>
+            
+            <!-- Вопрос 1 -->
+            <div class="answer-feedback {% if q1_correct %}correct{% else %}wrong{% endif %}">
+                <div class="question-text">1. Выберите знаменитые фразы Ленина</div>
+                <div>Ваш ответ: {{ q1_user_answer }}</div>
+                <div>✅ Правильно: Учиться, учиться и учиться, Любая кухарка может управлять государством</div>
+                {% if not q1_correct %}
+                <div class="your-answer">❌ Не все варианты выбраны правильно</div>
+                {% endif %}
+            </div>
+            
+            <!-- Вопрос 2 -->
+            <div class="answer-feedback {% if q2_correct %}correct{% else %}wrong{% endif %}">
+                <div class="question-text">2. Как называется эта картина Репина?</div>
+                <div>Ваш ответ: {{ q2_user_answer }}</div>
+                <div>✅ Правильно: Бурлаки на Волге</div>
+            </div>
+            
+            <!-- Вопрос 3 -->
+            <div class="answer-feedback {% if q3_correct %}correct{% else %}wrong{% endif %}">
+                <div class="question-text">3. Какой страной был вдохновлён автор картины?</div>
+                <div>Ваш ответ: {{ q3_user_answer }}</div>
+                <div>✅ Правильно: Узбекистан</div>
+            </div>
+            
+            <!-- Вопрос 4 -->
+            <div class="answer-feedback {% if q4_correct %}correct{% else %}wrong{% endif %}">
+                <div class="question-text">4. Как называется стиль правдивого изображения жизни в живописи?</div>
+                <div>Ваш ответ: {{ q4_user_answer }}</div>
+                <div>✅ Правильно: Реализм</div>
+            </div>
+            
+            <!-- Вопрос 5 -->
+            <div class="answer-feedback {% if q5_correct %}correct{% else %}wrong{% endif %}">
+                <div class="question-text">5. Как называется эта картина Куинджи?</div>
+                <div>Ваш ответ: {{ q5_user_answer }}</div>
+                <div>✅ Правильно: Закат</div>
+            </div>
+            
+            <!-- Вопрос 6 -->
+            <div class="answer-feedback {% if q6_correct %}correct{% else %}wrong{% endif %}">
+                <div class="question-text">6. Какая судьба ожидала витязя на пути НАПРАВО?</div>
+                <div>Ваш ответ: {{ q6_user_answer }}</div>
+                <div>✅ Правильно: Женатым будешь</div>
+            </div>
+            
+            <hr>
+            
+            <div class="buttons">
+                <a href="/" class="btn">🔄 Пройти опрос ещё раз</a>
+                <a href="/admin" class="btn btn-secondary">📊 Смотреть общую статистику</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  art-quiz:
+    build: .
+    container_name: art-quiz
+    ports:
+      - "8082:5000"
+    volumes:
+      - ./database:/app/database
+      - ./static/charts:/app/static/charts
+      - ./config.py:/app/config.py
+    restart: unless-stopped
